@@ -1,0 +1,3 @@
+# Les .cmd doivent garder leurs fins de ligne Windows (CRLF), y compris
+# telecharges via le lien « raw » : aucune conversion par git.
+*.cmd -text
