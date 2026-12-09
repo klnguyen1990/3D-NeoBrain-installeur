@@ -6,7 +6,8 @@ Ce dépôt ne contient que **les fichiers d'installation** de 3D-NeoBrain (CREAT
 
 **Option 1 — en un double-clic (recommandé)**
 
-1. Téléchargez [`Telecharger_3D-NeoBrain.cmd`](https://github.com/klnguyen1990/3D-NeoBrain-installeur/raw/main/Telecharger_3D-NeoBrain.cmd) et enregistrez-le dans le dossier de votre choix.
+1. Cliquez sur **https://github.com/klnguyen1990/3D-NeoBrain-installeur/releases/latest/download/Telecharger_3D-NeoBrain.cmd** : le fichier se télécharge directement. Déplacez-le dans le dossier de votre choix.
+   Si le navigateur avertit que « ce type de fichier peut endommager l'ordinateur », choisissez **Conserver**.
 2. Double-cliquez dessus. Il télécharge la dernière version dans un dossier `3D-NeoBrain_vX.YY` à côté de lui, avec la progression, puis propose de lancer l'installation.
 
 Aucun compte GitHub n'est nécessaire. Si le téléchargement est interrompu, relancez le fichier : il reprend là où il s'était arrêté.

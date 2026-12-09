@@ -56,7 +56,11 @@ try {
              "Vérifiez la connexion Internet, ou téléchargez les fichiers depuis $PageVersions")
 }
 $version = $release.tag_name
-$fichiers = @($release.assets)
+# Seuls les fichiers de l'installeur : la release contient aussi ce script
+$fichiers = @($release.assets | Where-Object { $_.name -like '3D-NeoBrain_Setup_*' })
+if ($fichiers.Count -eq 0) {
+    Arreter "Aucun fichier d'installeur dans la version $version. Voir $PageVersions"
+}
 $total = ($fichiers | Measure-Object -Property size -Sum).Sum
 $dest = Join-Path (Split-Path -Parent $env:NB_SCRIPT) "3D-NeoBrain_$version"
 
