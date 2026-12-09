@@ -5,6 +5,8 @@ rem  Telecharge la DERNIERE version de l'installeur 3D-NeoBrain depuis le
 rem  depot public https://github.com/klnguyen1990/3D-NeoBrain-installeur
 rem  dans un dossier 3D-NeoBrain_vX.YY a cote de ce fichier.
 rem  Double-cliquer pour lancer. Aucun compte GitHub n'est necessaire.
+rem  Le telechargement termine, l'installation demarre d'elle-meme. La
+rem  fenetre ne reste ouverte qu'en cas d'erreur, pour lire le message.
 rem
 rem  Fichier hybride : cmd execute ces lignes, puis PowerShell relit tout
 rem  le fichier, pour qui ces lignes sont un bloc de commentaire.
@@ -13,8 +15,10 @@ rem  suite serait lue comme du PowerShell.
 rem ======================================================================
 set "NB_SCRIPT=%~f0"
 powershell -NoProfile -Command "iex ([IO.File]::ReadAllText($env:NB_SCRIPT, [Text.Encoding]::UTF8))"
-echo.
-pause
+if errorlevel 1 (
+    echo.
+    pause
+)
 exit /b
 #>
 
@@ -115,11 +119,17 @@ $setup = $fichiers | Where-Object { $_.name -like '*.exe' } | Select-Object -Fir
 Ecrire-Titre "Téléchargement terminé."
 Write-Host "Les fichiers sont dans : $dest"
 Write-Host "Gardez-les ensemble dans ce dossier : le setup a besoin des fichiers .bin."
-if ($setup) {
-    $reponse = Read-Host "`nLancer l'installation maintenant ? [O/N]"
-    if ($reponse -match '^[oOyY]') {
-        Start-Process -FilePath (Join-Path $dest $setup.name) -WorkingDirectory $dest
-        exit 0
-    }
+if (-not $setup) { Invoke-Item -LiteralPath $dest; exit 0 }
+
+# Installation lancée sans question ; Windows peut demander l'autorisation
+# administrateur (UAC), puis l'assistant d'installation s'ouvre.
+Ecrire-Titre "Lancement de l'installation..."
+try {
+    Start-Process -FilePath (Join-Path $dest $setup.name) -WorkingDirectory $dest -ErrorAction Stop
+} catch {
+    Invoke-Item -LiteralPath $dest
+    Arreter ("Impossible de lancer l'installation : $($_.Exception.Message)`n" +
+             "Lancez $($setup.name) à la main depuis le dossier qui vient de s'ouvrir.")
 }
-Invoke-Item -LiteralPath $dest
+Start-Sleep -Seconds 2        # le temps de lire le message avant fermeture
+exit 0
